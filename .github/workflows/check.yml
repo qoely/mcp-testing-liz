@@ -1,0 +1,58 @@
+name: Check & Validate
+
+# Trigger: setiap push atau PR ke main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # Job 1: Cek file README
+  validate-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cek README.md exist
+        run: |
+          if [ -f "README.md" ]; then
+            echo "✅ README.md ada"
+            wc -l README.md
+          else
+            echo "❌ README.md tidak ditemukan!"
+            exit 1
+          fi
+
+  # Job 2: Cek checklist di README
+  check-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cek checklist ada yang belum
+        run: |
+          echo "=== Checklist items ==="
+          grep '\- \[.\]' README.md || echo "Tidak ada checklist"
+
+          UNCHECKED=$(grep -c '\- \[ \]' README.md || true)
+          if [ "$UNCHECKED" -gt 0 ]; then
+            echo "⚠️  Ada $UNCHECKED item belum selesai"
+          else
+            echo "✅ Semua item checklist selesai!"
+          fi
+
+  # Job 3: Cek struktur branch
+  check-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Status repo
+        run: |
+          echo "=== Branch ==="
+          git branch
+          echo "=== Files ==="
+          ls -la
+          echo "=== Latest commit ==="
+          git log --oneline -3
