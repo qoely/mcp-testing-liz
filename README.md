@@ -1,14 +1,14 @@
 # MCP Testing Liz
 
-Repository ini dibuat untuk menguji integrasi GitHub MCP.
+Repository testing untuk integrasi GitHub MCP — belajar issue, branch, PR, dan CI/CD.
 
 ## Checklist pengujian
 
 - [x] Create repository
 - [x] Push file
-- [ ] Create issue
-- [ ] Create branch
-- [ ] Update file
+- [x] Create issue
+- [x] Create branch
+- [x] Update file
 - [ ] Create pull request
 
-Dibuat oleh Liz Fullstack melalui GitHub MCP.
+> Belajar sambil praktik: Issue → Branch → Commit → Push → PR → Review → Merge
